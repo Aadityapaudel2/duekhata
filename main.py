@@ -2783,7 +2783,9 @@ class ExpenseTrackerApp:
         if expense is None:
             messagebox.showinfo("Nothing selected", "Select a subscription in the list first.")
             return
+        self._open_edit_dialog(expense)
 
+    def _open_edit_dialog(self, expense) -> None:
         dialog = AddExpenseDialog(
             self.root,
             self.data_file,
